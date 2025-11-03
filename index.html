@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALLSOSMED - Jasa Suntik Media Sosial Profesional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6C63FF;
+            --secondary: #FF6584;
+            --dark: #1E1E2C;
+            --light: #F5F5F7;
+            --success: #4CAF50;
+            --tiktok: #000000;
+            --instagram: #E1306C;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #8A84FF 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            margin: 0 15px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 20px auto 0;
+        }
+
+        /* Category Tabs */
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            margin: 0 10px 10px;
+            background-color: white;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Pricing Tables */
+        .pricing-section {
+            margin-bottom: 60px;
+        }
+
+        .pricing-table {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #8A84FF 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .table-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f9f9f9;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background-color: rgba(108, 99, 255, 0.05);
+        }
+
+        .package-name {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .price span {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: normal;
+        }
+
+        .order-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .order-btn:hover {
+            background-color: #5a52e0;
+            transform: translateY(-2px);
+        }
+
+        /* Platform-specific colors */
+        .tiktok .table-header {
+            background: linear-gradient(135deg, #000000 0%, #434343 100%);
+        }
+
+        .tiktok .order-btn {
+            background-color: #000000;
+        }
+
+        .tiktok .order-btn:hover {
+            background-color: #333333;
+        }
+
+        .instagram .table-header {
+            background: linear-gradient(135deg, #E1306C 0%, #F77737 100%);
+        }
+
+        .instagram .order-btn {
+            background-color: #E1306C;
+        }
+
+        .instagram .order-btn:hover {
+            background-color: #C13584;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            margin-bottom: 40px;
+        }
+
+        .footer-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .admin-info {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .admin-info i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .footer-note {
+            color: #bbb;
+            font-size: 0.9rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .nav-item {
+                margin: 5px 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bullhorn"></i>
+                <span>CALLSOSMED</span>
+            </div>
+            <p class="tagline">Jasa Suntik Media Sosial Profesional & Terpercaya</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-item active" data-target="tiktok">TikTok</div>
+            <div class="nav-item" data-target="instagram">Instagram</div>
+            <div class="nav-item" data-target="semua">Semua Layanan</div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <!-- TikTok Section -->
+            <section class="pricing-section tiktok" id="tiktok">
+                <div class="section-title">
+                    <h2>Paket Layanan TikTok</h2>
+                    <p>Tingkatkan performa TikTok Anda dengan layanan kami</p>
+                </div>
+
+                <!-- Category Tabs for TikTok -->
+                <div class="category-tabs">
+                    <div class="tab active" data-category="follower-tiktok">Follower TikTok</div>
+                    <div class="tab" data-category="follower-ttindo">Follower TT Indo</div>
+                    <div class="tab" data-category="like-tiktok">Like TikTok</div>
+                    <div class="tab" data-category="view-tiktok">View TikTok</div>
+                </div>
+
+                <!-- Follower TikTok Table -->
+                <div class="pricing-table category-content" id="follower-tiktok">
+                    <div class="table-header">
+                        <h3>Follower TikTok</h3>
+                        <p>Dapatkan pengikut TikTok berkualitas</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>100 Follower</td>
+                                <td class="price">Rp 8.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>200 Follower</td>
+                                <td class="price">Rp 15.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>300 Follower</td>
+                                <td class="price">Rp 22.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Follower</td>
+                                <td class="price">Rp 29.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>600 Follower</td>
+                                <td class="price">Rp 37.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>700 Follower</td>
+                                <td class="price">Rp 45.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>800 Follower</td>
+                                <td class="price">Rp 79.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1K Follower</td>
+                                <td class="price">Rp 99.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>1.6K Follower</td>
+                                <td class="price">Rp 170.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Follower TT Indo Table -->
+                <div class="pricing-table category-content" id="follower-ttindo" style="display: none;">
+                    <div class="table-header">
+                        <h3>Follower TikTok Indonesia</h3>
+                        <p>Pengikut TikTok dari Indonesia</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>100 Follower</td>
+                                <td class="price">Rp 16.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>200 Follower</td>
+                                <td class="price">Rp 27.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>300 Follower</td>
+                                <td class="price">Rp 39.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Follower</td>
+                                <td class="price">Rp 52.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>600 Follower</td>
+                                <td class="price">Rp 65.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>700 Follower</td>
+                                <td class="price">Rp 82.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>800 Follower</td>
+                                <td class="price">Rp 90.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1K Follower</td>
+                                <td class="price">Rp 115.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>1.8K Follower</td>
+                                <td class="price">Rp 180.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Like TikTok Table -->
+                <div class="pricing-table category-content" id="like-tiktok" style="display: none;">
+                    <div class="table-header">
+                        <h3>Like TikTok</h3>
+                        <p>Tingkatkan engagement dengan like TikTok</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>100 Like + 500 View</td>
+                                <td class="price">Rp 1.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>200 Like + 1K View</td>
+                                <td class="price">Rp 3.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>300 Like + 1.5K View</td>
+                                <td class="price">Rp 5.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Like + 2K View</td>
+                                <td class="price">Rp 6.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>600 Like + 2.5K View</td>
+                                <td class="price">Rp 8.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1K Like + 3K View</td>
+                                <td class="price">Rp 14.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>2K Like + 3.5K View</td>
+                                <td class="price">Rp 19.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>5K Like + 4K View</td>
+                                <td class="price">Rp 26.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- View TikTok Table -->
+                <div class="pricing-table category-content" id="view-tiktok" style="display: none;">
+                    <div class="table-header">
+                        <h3>View TikTok</h3>
+                        <p>Tingkatkan view video TikTok Anda</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>100 Like + 2K View</td>
+                                <td class="price">Rp 2.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>200 Like + 4K View</td>
+                                <td class="price">Rp 5.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>300 Like + 6K View</td>
+                                <td class="price">Rp 8.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Like + 8K View</td>
+                                <td class="price">Rp 10.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>800 Like + 10K View</td>
+                                <td class="price">Rp 12.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1K Like + 20K View</td>
+                                <td class="price">Rp 14.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>2K Like + 30K View</td>
+                                <td class="price">Rp 16.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>3K Like + 40K View</td>
+                                <td class="price">Rp 18.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>4K Like + 50K View</td>
+                                <td class="price">Rp 20.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>5K Like + 60K View</td>
+                                <td class="price">Rp 23.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>6K Like + 70K View</td>
+                                <td class="price">Rp 26.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>10K Like + 100K View</td>
+                                <td class="price">Rp 35.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>21K Like + 350K View</td>
+                                <td class="price">Rp 60.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>BONUS 100K View</td>
+                                <td class="price">Gratis</td>
+                                <td><button class="order-btn">Info</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Instagram Section -->
+            <section class="pricing-section instagram" id="instagram" style="display: none;">
+                <div class="section-title">
+                    <h2>Paket Layanan Instagram</h2>
+                    <p>Tingkatkan performa Instagram Anda dengan layanan kami</p>
+                </div>
+
+                <!-- Category Tabs for Instagram -->
+                <div class="category-tabs">
+                    <div class="tab active" data-category="follower-igindo">Follower IG Indo</div>
+                    <div class="tab" data-category="follower-ig">Follower IG</div>
+                    <div class="tab" data-category="like-ig">Like IG</div>
+                    <div class="tab" data-category="view-ig">View IG</div>
+                </div>
+
+                <!-- Follower IG Indo Table -->
+                <div class="pricing-table category-content" id="follower-igindo">
+                    <div class="table-header">
+                        <h3>Follower Instagram Indonesia</h3>
+                        <p>Pengikut Instagram dari Indonesia</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>100 Follower</td>
+                                <td class="price">Rp 14.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>200 Follower</td>
+                                <td class="price">Rp 24.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>300 Follower</td>
+                                <td class="price">Rp 33.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Follower</td>
+                                <td class="price">Rp 41.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>600 Follower</td>
+                                <td class="price">Rp 59.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>700 Follower</td>
+                                <td class="price">Rp 68.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>800 Follower</td>
+                                <td class="price">Rp 79.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1K Follower</td>
+                                <td class="price">Rp 99.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Follower IG Table -->
+                <div class="pricing-table category-content" id="follower-ig" style="display: none;">
+                    <div class="table-header">
+                        <h3>Follower Instagram</h3>
+                        <p>Dapatkan pengikut Instagram berkualitas</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>140 Follower</td>
+                                <td class="price">Rp 10.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>340 Follower</td>
+                                <td class="price">Rp 20.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>340 Follower</td>
+                                <td class="price">Rp 25.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>440 Follower</td>
+                                <td class="price">Rp 33.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>540 Follower</td>
+                                <td class="price">Rp 38.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>640 Follower</td>
+                                <td class="price">Rp 48.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>740 Follower</td>
+                                <td class="price">Rp 55.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>840 Follower</td>
+                                <td class="price">Rp 60.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>840 Follower</td>
+                                <td class="price">Rp 67.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>1.04K Follower</td>
+                                <td class="price">Rp 75.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Like IG Table -->
+                <div class="pricing-table category-content" id="like-ig" style="display: none;">
+                    <div class="table-header">
+                        <h3>Like Instagram</h3>
+                        <p>Tingkatkan engagement dengan like Instagram</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>200 Like</td>
+                                <td class="price">Rp 2.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>400 Like</td>
+                                <td class="price">Rp 5.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>600 Like</td>
+                                <td class="price">Rp 7.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>600 Like</td>
+                                <td class="price">Rp 12.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>1K Like</td>
+                                <td class="price">Rp 15.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>2.2K Like</td>
+                                <td class="price">Rp 25.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>65K Like</td>
+                                <td class="price">Rp 33.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- View IG Table -->
+                <div class="pricing-table category-content" id="view-ig" style="display: none;">
+                    <div class="table-header">
+                        <h3>View Instagram</h3>
+                        <p>Tingkatkan view video Instagram Anda</p>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Paket</th>
+                                <th>Harga</th>
+                                <th>Pesan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>15K View</td>
+                                <td class="price">Rp 10.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>45K View</td>
+                                <td class="price">Rp 25.000</td>
+                                <td><button class="order-btn">Pesan</button></td>
+                            </tr>
+                            <tr>
+                                <td>Home, 360 Life + 10K View</td>
+                                <td class="price">-</td>
+                                <td><button class="order-btn">Info</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>Home, 360 Life + 10K View</td>
+                                <td class="price">-</td>
+                                <td><button class="order-btn">Info</button></td>
+                            </tr>
+                            <tr>
+                                <td>Home, 360 Life + 100K View</td>
+                                <td class="price">-</td>
+                                <td><button class="order-btn">Info</button></td>
+                            </tr>
+                            <tr class="highlight">
+                                <td>Home, 360 Life + 100K View</td>
+                                <td class="price">-</td>
+                                <td><button class="order-btn">Info</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/6285808760688" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Hubungi Admin</h3>
+                <div class="admin-info">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>085808760688</span>
+                </div>
+                <p class="footer-note">
+                    Untuk informasi lebih lanjut dan pemesanan, silakan hubungi admin kami melalui WhatsApp. 
+                    Layanan tersedia 24 jam untuk konsultasi dan pemesanan.
+                </p>
+                <p class="footer-note" style="margin-top: 15px;">
+                    <strong>Detail lengkap hubungi admin</strong>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation between platforms
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                // Remove active class from all nav items
+                document.querySelectorAll('.nav-item').forEach(nav => {
+                    nav.classList.remove('active');
+                });
+                
+                // Add active class to clicked nav item
+                this.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('.pricing-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show selected section
+                const target = this.getAttribute('data-target');
+                if (target === 'semua') {
+                    document.querySelectorAll('.pricing-section').forEach(section => {
+                        section.style.display = 'block';
+                    });
+                } else {
+                    document.getElementById(target).style.display = 'block';
+                }
+            });
+        });
+
+        // Category tabs functionality
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const category = this.getAttribute('data-category');
+                const parentSection = this.closest('.pricing-section');
+                
+                // Remove active class from all tabs in this section
+                parentSection.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all category contents in this section
+                parentSection.querySelectorAll('.category-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+                
+                // Show selected category content
+                parentSection.querySelector(`#${category}`).style.display = 'block';
+            });
+        });
+
+        // Order button functionality
+        document.querySelectorAll('.order-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const packageName = this.closest('tr').querySelector('td:first-child').textContent;
+                const price = this.closest('tr').querySelector('.price').textContent;
+                
+                // Create WhatsApp message
+                const message = `Halo Admin, saya ingin memesan layanan:\n\n${packageName}\nHarga: ${price}\n\nBagaimana cara pemesanannya?`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/6285808760688?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappURL, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
